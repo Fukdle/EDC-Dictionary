@@ -1,2 +1,2 @@
 # EDC-Dictionary
-Respository to hold the EDC Data Dictionary
+Repository to hold the EDC Data Dictionary.
