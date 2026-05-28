@@ -38,7 +38,7 @@ TYPE_VALUES = {
 }
 SNOWFLAKE_VALUES = {
     "VARCHAR", "NUMBER", "BOOLEAN", "FLOAT", "DATE",
-    "TIMESTAMP_NTZ", "VARIANT", "ARRAY",
+    "DATETIME", "TIMESTAMP_NTZ", "VARIANT", "ARRAY",
 }
 ODATA_TYPE_VALUES = {
     "String", "Integer", "Boolean", "BigDecimal",
@@ -206,12 +206,16 @@ def parse_glossary(lines: list[str], start: int, end: int) -> list[tuple[str, st
 
 
 def md_escape(text: str) -> str:
-    """Escape characters that would break Markdown table cells."""
+    """Escape characters that would break Markdown table cells.
+
+    Empty cells are rendered as ``-`` to match the convention used by the
+    source document.
+    """
     text = text.replace("\\", "\\\\")
     text = text.replace("|", "\\|")
     text = text.replace("\n", " ")
     text = re.sub(r"\s+", " ", text).strip()
-    return text or "—"
+    return text or "-"
 
 
 def slug(name: str) -> str:
@@ -232,8 +236,8 @@ def render_table(name: str, friendly: str | None, description: str,
         out.append(
             "| {n} | `{dc}` | `{od}` | {typ} | {sf} | {odt} | {nu} | {desc} |".format(
                 n=idx,
-                dc=r["dc"] or "—",
-                od=r["od"] or "—",
+                dc=r["dc"] or "-",
+                od=r["od"] or "-",
                 typ=md_escape(r["type"]),
                 sf=md_escape(r["snowflake"]),
                 odt=md_escape(r["odata_type"]),
@@ -275,9 +279,23 @@ def slice_table(lines: list[str], start: int, next_start: int) -> tuple[str, lis
     return description, lines[body_start: next_start]
 
 
+def find_section_end(lines: list[str], default: int) -> int:
+    """Return the index of the line where field tables end.
+
+    The source document includes a ``Change Requests`` section and a ``Notes``
+    section after the last table. Both should be excluded from the parsed
+    body so they aren't absorbed as the last field's description.
+    """
+    for i, line in enumerate(lines):
+        if line.strip() in ("Change Requests", "Notes"):
+            return i
+    return default
+
+
 def build_markdown(source: Path) -> str:
     lines = load_lines(source)
     starts = find_table_starts(lines)
+    end_of_tables = find_section_end(lines, len(lines))
 
     # Glossary — the blob immediately after the line "Glossary" and before
     # the first table heading (GENERAL).
@@ -322,7 +340,7 @@ def build_markdown(source: Path) -> str:
     out.append("## Field Descriptions")
     out.append("")
     for k, (start, name, friendly) in enumerate(starts):
-        next_start = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+        next_start = starts[k + 1][0] if k + 1 < len(starts) else end_of_tables
         description, body = slice_table(lines, start, next_start)
         rows = parse_rows(body)
         # Add a per-table anchor matching the TOC slug.

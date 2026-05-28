@@ -79,12 +79,12 @@ All drivers and relevant information.
 | 4 | `FIRST_NAME` | `firstName` | TEXT | VARCHAR | String | no | Driver's first name as set in the drivers page in Depot |
 | 5 | `LAST_NAME` | `lastName` | TEXT | VARCHAR | String | no | Driver's last name as set in the drivers page in Depot |
 | 6 | `DRIVER_EXTERNAL_ID` | `-` | TEXT | VARCHAR | - | yes | 'External ID' field as set in the drivers page in Depot. Typically used as a common identifier with an external system. |
-| 7 | `DRIVER_LICENSE_ID` | `-` | TEXT | VARCHAR | — | yes | License Card ID (Driver ID Card number) of the driver as set in the drivers page in Depot. |
+| 7 | `DRIVER_LICENSE_ID` | `-` | TEXT | VARCHAR | - | yes | License Card ID (Driver ID Card number) of the driver as set in the drivers page in Depot. |
 | 8 | `EMAIL` | `-` | TEXT | VARCHAR | - | yes | Driver's email address as set in the drivers page in Depot |
 | 9 | `MOBILE_NUMBER` | `-` | TEXT | VARCHAR | - | yes | Driver's mobile number as set in the drivers page in Depot |
 | 10 | `LICENSE_JURISDICTION` | `-` | TEXT | VARCHAR | - | yes | Jurisdiction where the driver's license was issued |
 | 11 | `TERMINAL_ID` | `-` | UUID | VARCHAR | - | yes | Default home Terminal (see glossary) of the driver. |
-| 12 | `ACTIVE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag indicating if the driver is currently active |
+| 12 | `ACTIVE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag indicating if the driver is currently active |
 
 <a id="dim-group"></a>
 ### DIM_GROUP / Groups
@@ -95,7 +95,9 @@ All groups in your organisation(s).
 |---|---|---|---|---|---|---|---|
 | 1 | `ID` | `id` | UUID | VARCHAR | String | no | Globally unique record identifier (available for all facts and dimensions). |
 | 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | no | ODATA: Foreign key referring to ID of organization entity. Used as a path-prefix for the OData API, therefore the OData endpoints can only return data of exactly one organization. EDC: Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
-| 3 | `NAME` | `name` | TEXT | VARCHAR | String | yes | Name of Group as set in Groups (Fleets) configuration page in Depot VALIDFROM_DATETIME DATETIME DATETIME yes Point in time when the group was created, null if created before February 2021 VALIDTO_DATETIME DATETIME DATETIME yes Point in time when the group was removed, null if still active |
+| 3 | `NAME` | `name` | TEXT | VARCHAR | String | yes | Name of Group as set in Groups (Fleets) configuration page in Depot |
+| 4 | `VALIDFROM_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group was created, null if created before February 2021 |
+| 5 | `VALIDTO_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group was removed, null if still active |
 
 <a id="dim-group-has-drivers"></a>
 ### DIM_GROUP_HAS_DRIVERS / GroupHasDrivers
@@ -107,7 +109,9 @@ Maps which drivers are assigned to each group.
 | 1 | `ID` | `id` | UUID | VARCHAR | String | no | Globally unique record identifier (available for all facts and dimensions). |
 | 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | no | ODATA: Foreign key referring to ID of organization entity. Used as a path-prefix for the OData API, therefore the OData endpoints can only return data of exactly one organization. EDC: Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
 | 3 | `DRIVER_ID` | `driverId` | UUID | VARCHAR | String | no | Foreign key referring to ID of driver entity. |
-| 4 | `GROUP_ID` | `groupId` | UUID | VARCHAR | String | no | Foreign key referring to ID of fleet (or "group") entity. Fleets are collections of machines and/or drivers. VALIDFROM_DATETIME DATETIME DATETIME yes Point in time when the group-driver mapping was created, null if created before February 2021 VALIDTO_DATETIME DATETIME DATETIME yes Point in time when the group-driver mapping was removed, null if still active |
+| 4 | `GROUP_ID` | `groupId` | UUID | VARCHAR | String | no | Foreign key referring to ID of fleet (or "group") entity. Fleets are collections of machines and/or drivers. |
+| 5 | `VALIDFROM_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group-driver mapping was created, null if created before February 2021 |
+| 6 | `VALIDTO_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group-driver mapping was removed, null if still active |
 
 <a id="dim-group-has-machines"></a>
 ### DIM_GROUP_HAS_MACHINES / GroupHasMachines
@@ -119,7 +123,9 @@ Maps which machines are assigned to each group.
 | 1 | `ID` | `id` | UUID | VARCHAR | String | no | Globally unique record identifier (available for all facts and dimensions). |
 | 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | no | ODATA: Foreign key referring to ID of organization entity. Used as a path-prefix for the OData API, therefore the OData endpoints can only return data of exactly one organization. EDC: Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
 | 3 | `MACHINE_ID` | `machineId` | UUID | VARCHAR | String | no | Foreign key referring to ID of machine entity. Machines can be of type VEHICLE, TRAILER or ASSET (see also field MACHINE_TYPE). |
-| 4 | `GROUP_ID` | `groupId` | UUID | VARCHAR | String | no | Foreign key referring to ID of fleet (or "group") entity. Fleets are collections of machines and/or drivers. VALIDFROM_DATETIME DATETIME DATETIME yes Point in time when the group-machine mapping was created, null if created before February 2021 VALIDTO_DATETIME DATETIME DATETIME yes Point in time when the group-machine mapping was removed, null if still active |
+| 4 | `GROUP_ID` | `groupId` | UUID | VARCHAR | String | no | Foreign key referring to ID of fleet (or "group") entity. Fleets are collections of machines and/or drivers. |
+| 5 | `VALIDFROM_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group-machine mapping was created, null if created before February 2021 |
+| 6 | `VALIDTO_DATETIME` | `-` | DATETIME | DATETIME | - | yes | Point in time when the group-machine mapping was removed, null if still active |
 
 <a id="dim-machine-activations"></a>
 ### DIM_MACHINE_ACTIVATIONS
@@ -128,23 +134,23 @@ All machines and the time periods that they had an active EROAD connection to yo
 
 | # | Data Connector | OData API | Type | Snowflake | OData Type | Nullable | Description |
 |---|---|---|---|---|---|---|---|
-| 1 | `ID` | `-` | UUID | VARCHAR | - | — | Globally unique record identifier (available for all facts and dimensions). |
-| 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | — | Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
-| 3 | `MACHINE_ID` | `-` | UUID | VARCHAR | - | — | Foreign key referring to ID of machine entity. Machines can be of type VEHICLE, TRAILER or ASSET (see also field MACHINE_TYPE). |
-| 4 | `MAKE` | `-` | TEXT | VARCHAR | - | — | Brand of the machine (e.g. Toyota) |
-| 5 | `MODEL` | `-` | TEXT | VARCHAR | - | — | Name of the product in relation to the machine brand (e.g. Hilux) |
-| 6 | `MACHINE_TYPE` | `-` | TEXT | VARCHAR | - | — | Classification of machine type [Vehicle / Trailer / Asset] |
-| 7 | `YEAR_OF_MANUFACTURE` | `-` | DATE (YEAR) | NUMBER | - | — | The year the machine was manufactured (e.g. 1991) |
-| 8 | `VEHICLE_WEIGHT_TYPE` | `-` | TEXT | VARCHAR | - | — | Weight classification of the machine [Heavy / Light] |
-| 9 | `IS_RUC_VEHICLE` | `-` | BOOLEAN | BOOLEAN | - | — | Flag to identify if an machine is subject to and is monitored for Road Usage Charges |
-| 10 | `AXLE_COUNT` | `-` | NUMERIC | NUMBER | - | — | Number of axles on the machine (e.g. 2) |
-| 11 | `FUEL_TYPE` | `-` | TEXT | VARCHAR | - | — | Fuel product type consumed by the machine (e.g. Diesel) |
-| 12 | `REGISTRATION_PLATE` | `-` | TEXT | VARCHAR | - | — | License / registration plate identifier allocated by transport authority (e.g. ABC123). May be null as not registered. |
-| 13 | `DISPLAY_NAME` | `-` | TEXT | VARCHAR | - | — | Alternative identifier of the machine (e.g. John's Hilux) |
-| 14 | `ACTIVATION_START_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | — | (UTC) Start date and time where the machine was associated / activated within the organization |
-| 15 | `ACTIVATION_END_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | — | (UTC) End date and time where the machine was dis-associated / deactivated within the organization |
-| 16 | `ASSET_CODE` | `-` | TEXT | VARCHAR | — | — | 'Asset Code' field as set against the machine in the vehicle page in Depot. Typically used as a common identifier with an external system. |
-| 17 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | — | — | Flag to identify if the machine is shared into the organization via EROAD Share rather than belonging to the organization SHARING_ORGANISATION - If shared, this is the name of the organization which has shared the machine |
+| 1 | `ID` | `-` | UUID | VARCHAR | - | - | Globally unique record identifier (available for all facts and dimensions). |
+| 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | - | Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
+| 3 | `MACHINE_ID` | `-` | UUID | VARCHAR | - | - | Foreign key referring to ID of machine entity. Machines can be of type VEHICLE, TRAILER or ASSET (see also field MACHINE_TYPE). |
+| 4 | `MAKE` | `-` | TEXT | VARCHAR | - | - | Brand of the machine (e.g. Toyota) |
+| 5 | `MODEL` | `-` | TEXT | VARCHAR | - | - | Name of the product in relation to the machine brand (e.g. Hilux) |
+| 6 | `MACHINE_TYPE` | `-` | TEXT | VARCHAR | - | - | Classification of machine type [Vehicle / Trailer / Asset] |
+| 7 | `YEAR_OF_MANUFACTURE` | `-` | DATE (YEAR) | NUMBER | - | - | The year the machine was manufactured (e.g. 1991) |
+| 8 | `VEHICLE_WEIGHT_TYPE` | `-` | TEXT | VARCHAR | - | - | Weight classification of the machine [Heavy / Light] |
+| 9 | `IS_RUC_VEHICLE` | `-` | BOOLEAN | BOOLEAN | - | - | Flag to identify if an machine is subject to and is monitored for Road Usage Charges |
+| 10 | `AXLE_COUNT` | `-` | NUMERIC | NUMBER | - | - | Number of axles on the machine (e.g. 2) |
+| 11 | `FUEL_TYPE` | `-` | TEXT | VARCHAR | - | - | Fuel product type consumed by the machine (e.g. Diesel) |
+| 12 | `REGISTRATION_PLATE` | `-` | TEXT | VARCHAR | - | - | License / registration plate identifier allocated by transport authority (e.g. ABC123). May be null as not registered. |
+| 13 | `DISPLAY_NAME` | `-` | TEXT | VARCHAR | - | - | Alternative identifier of the machine (e.g. John's Hilux) |
+| 14 | `ACTIVATION_START_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) Start date and time where the machine was associated / activated within the organization |
+| 15 | `ACTIVATION_END_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) End date and time where the machine was dis-associated / deactivated within the organization |
+| 16 | `ASSET_CODE` | `-` | TEXT | VARCHAR | - | - | 'Asset Code' field as set against the machine in the vehicle page in Depot. Typically used as a common identifier with an external system. |
+| 17 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | - | Flag to identify if the machine is shared into the organization via EROAD Share rather than belonging to the organization SHARING_ORGANISATION - If shared, this is the name of the organization which has shared the machine |
 
 <a id="dim-machine"></a>
 ### DIM_MACHINE / Machines
@@ -154,10 +160,10 @@ All machines in your organisation(s).
 | # | Data Connector | OData API | Type | Snowflake | OData Type | Nullable | Description |
 |---|---|---|---|---|---|---|---|
 | 1 | `ID` | `id` | UUID | VARCHAR | String | no | Globally unique record identifier (available for all facts and dimensions). |
-| 2 | `ORGANISATION_ID` | `—` | UUID | VARCHAR | String | no | Foreign key referring to ID of organization entity. Used as a path-prefix for the OData API, therefore the OData endpoints can only return data of exactly one organization. |
+| 2 | `ORGANISATION_ID` | `-` | UUID | VARCHAR | String | no | Foreign key referring to ID of organization entity. Used as a path-prefix for the OData API, therefore the OData endpoints can only return data of exactly one organization. |
 | 3 | `MAKE` | `make` | TEXT | VARCHAR | String | yes | Brand of the machine (e.g. Toyota) |
 | 4 | `MODEL` | `model` | TEXT | VARCHAR | String | yes | Name of the product in relation to the machine brand (e.g. Hilux) |
-| 5 | `VIN` | `—` | TEXT | VARCHAR | — | yes | VIN number of vehicle |
+| 5 | `VIN` | `-` | TEXT | VARCHAR | - | yes | VIN number of vehicle |
 | 6 | `YEAR_OF_MANUFACTURE` | `manufactureYear` | DATE (YEAR) | NUMBER | Integer | yes | The year the machine was manufactured (e.g. 1991) |
 | 7 | `IS_RUC_VEHICLE` | `isRucVehicle` | BOOLEAN | BOOLEAN | Boolean | yes | Flag to identify if an machine is subject to and is monitored for Road Usage Charges |
 | 8 | `AXLE_COUNT` | `axleCount` | NUMERIC | NUMBER | Integer | yes | Number of axles on the machine (e.g. 2) |
@@ -170,7 +176,7 @@ All machines in your organisation(s).
 | 15 | `-` | `purchasePrice` | CURRENCY | FLOAT | BigDecimal | yes | Price that machine was purchased at (e.g. 50000.000) |
 | 16 | `ACTIVE_ASSET_CODE` | `assetCode` | TEXT | VARCHAR | String | yes | 'Asset Code' field as set against the machine in the vehicle page in Depot. Typically used as a common identifier with an external system. |
 | 17 | `ACTIVE_COST_CENTER` | `costCenter` | TEXT | VARCHAR | String | yes | 'Cost Center' field as set against the machine in the vehicle page in Depot. Typically used as a common identifier with an external system. |
-| 18 | `IS_SHARED` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 18 | `IS_SHARED` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="dim-organisation"></a>
 ### DIM_ORGANISATION
@@ -199,7 +205,7 @@ All geofences and their geographic area.
 | 4 | `NAME` | `name` | TEXT | VARCHAR | String | no | Name of Geofence as set in Geofence page in Depot (e.g. Construction Site A) |
 | 5 | `TYPES` | `-` | LIST | ARRAY | - | yes | List of types of Geofence as set in Geofence page in Depot (e.g. No Go Zone) |
 | 6 | `GEOMETRY` | `geometry` | LIST (COORDINATE) | VARCHAR | String | yes | Linestring of the Geofence polygon (e.g. POLYGON((145.283546922665 -26.976599411583,186.98344234235......))) |
-| 7 | `ACTIVE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag indicating if the geofence is still active |
+| 7 | `ACTIVE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag indicating if the geofence is still active |
 
 <a id="fact-geofence-visit"></a>
 ### FACT_GEOFENCE_VISIT / GeofenceVisits
@@ -216,7 +222,7 @@ Details of your machines entering and exiting geofences.
 | 6 | `EXIT_DATETIME` | `exitDateTime` | DATETIME | TIMESTAMP_NTZ | Timestamp | yes | (UTC) Date and time the machine exited the geofence to which the record pertains. |
 | 7 | `ENTRY_ODOMETER` | `entryOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer of machine at entry into geofence to which the record pertains. (e.g. 134992.000) |
 | 8 | `EXIT_ODOMETER` | `exitOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer of machine at exit from geofence to which the record pertains. (e.g. 134997.000) |
-| 9 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 9 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-daily-machine-report"></a>
 ### FACT_DAILY_MACHINE_REPORT / DailyMachineReports
@@ -253,8 +259,8 @@ Summary of daily activity for each machine. This includes distance, idle and run
 | 26 | `SENSOR3_TOTAL_TIME` | `-` | TIME (SECONDS) | NUMBER | - | yes | Input sensor 3 total activation seconds for the day and the machine to which the record pertains |
 | 27 | `SENSOR3_TOTAL_DISTANCE` | `-` | NUMERIC | NUMBER | - | yes | Total distance accumulated while input sensor 3 was active for the day and the machine to which the record pertains |
 | 28 | `DEPOT_TOTAL_TIME` | `-` | TIME (SECONDS) | NUMBER | - | yes | Total seconds accumulated at the depot for the day and the machine to which the record pertains |
-| 29 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 30 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 29 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 30 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="fact-machine-event"></a>
 ### FACT_MACHINE_EVENT
@@ -266,16 +272,16 @@ A detailed history of important machine activity including ignition on/off, idle
 | 1 | `ID` | `-` | UUID | VARCHAR | - | no | Globally unique record identifier (available for all facts and dimensions). |
 | 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | no | Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
 | 3 | `MACHINE_ID` | `-` | UUID | VARCHAR | - | no | Foreign key referring to ID of machine entity. Machines can be of type VEHICLE, TRAILER or ASSET (see also field MACHINE_TYPE). |
-| 4 | `EVENT_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | — | (UTC) Date and time to which record pertains (includes time zone NTZ). |
-| 5 | `ODOMETER` | `-` | NUMERIC | NUMBER | - | — | Odometer of the machine at time of the event to which the record pertains. (e.g. 134992.000) |
-| 6 | `LATITUDE` | `-` | COORDINATE | FLOAT | - | — | GPS latitude at time of the event to which the record pertains. (E.g. 145.283546) |
-| 7 | `LONGITUDE` | `-` | COORDINATE | FLOAT | - | — | GPS longitude at time of the event to which the record pertains. (E.g. -26.976599411) |
-| 8 | `LOCATION` | `-` | TEXT | VARCHAR | - | — | Address or geofence at time of the event to which the record pertains. (e.g. 51 Baker Street, Westbrook, Haywood, NC) |
-| 9 | `SPEED` | `-` | NUMERIC | NUMBER | - | — | Current speed at time of the event to which the record pertains. |
-| 10 | `EVENT_TYPE` | `-` | TEXT | VARCHAR | - | — | Type of event generated to which the record pertains. (E.g. TrailerConnect, VehicleStopped,...) |
-| 11 | `ADDITIONAL_DATA` | `-` | JSON | VARIANT | - | — | JSON string of any additional data associated with the event to which the record pertains. (e.g. { "AdditionalData": "Trailer Unhitched" }) |
-| 12 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 13 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 4 | `EVENT_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) Date and time to which record pertains (includes time zone NTZ). |
+| 5 | `ODOMETER` | `-` | NUMERIC | NUMBER | - | - | Odometer of the machine at time of the event to which the record pertains. (e.g. 134992.000) |
+| 6 | `LATITUDE` | `-` | COORDINATE | FLOAT | - | - | GPS latitude at time of the event to which the record pertains. (E.g. 145.283546) |
+| 7 | `LONGITUDE` | `-` | COORDINATE | FLOAT | - | - | GPS longitude at time of the event to which the record pertains. (E.g. -26.976599411) |
+| 8 | `LOCATION` | `-` | TEXT | VARCHAR | - | - | Address or geofence at time of the event to which the record pertains. (e.g. 51 Baker Street, Westbrook, Haywood, NC) |
+| 9 | `SPEED` | `-` | NUMERIC | NUMBER | - | - | Current speed at time of the event to which the record pertains. |
+| 10 | `EVENT_TYPE` | `-` | TEXT | VARCHAR | - | - | Type of event generated to which the record pertains. (E.g. TrailerConnect, VehicleStopped,...) |
+| 11 | `ADDITIONAL_DATA` | `-` | JSON | VARIANT | - | - | JSON string of any additional data associated with the event to which the record pertains. (e.g. { "AdditionalData": "Trailer Unhitched" }) |
+| 12 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 13 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="fact-machine-movement"></a>
 ### FACT_MACHINE_MOVEMENT
@@ -287,14 +293,14 @@ A detailed history of machine location.
 | 1 | `ID` | `-` | UUID | VARCHAR | - | no | Globally unique record identifier (available for all facts and dimensions). |
 | 2 | `ORGANISATION_ID` | `organisationId` | UUID | VARCHAR | String | no | Foreign key referring to ID of organization entity. Data Connector users can potentially access data from more than one organization. |
 | 3 | `MACHINE_ID` | `-` | UUID | VARCHAR | - | no | Foreign key referring to ID of machine entity. Machines can be of type VEHICLE, TRAILER or ASSET (see also field MACHINE_TYPE). |
-| 4 | `EVENT_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | — | (UTC) Date and time to which record pertains (includes time zone NTZ). |
-| 5 | `ODOMETER` | `-` | NUMERIC | NUMBER | - | — | Odometer at time of the event for the date, time and the machine to which the record pertains. (e.g. 134992.000) |
-| 6 | `LATITUDE` | `-` | COORDINATE | FLOAT | - | — | GPS latitude at time of the event for the date, time and the machine to which the record pertains (E.g. 145.283546) |
-| 7 | `LONGITUDE` | `-` | COORDINATE | FLOAT | - | — | GPS longitude at time of the event for the date, time and the machine to which the record pertains (E.g. -26.976599411) |
-| 8 | `LOCATION` | `-` | TEXT | VARCHAR | - | — | Address or geofence at time of the event for the date, time and the machine to which the record pertains (e.g. Southland Depot) |
-| 9 | `SPEED` | `-` | NUMERIC | NUMBER | - | — | Current speed at time of the event for the date, time and the machine to which the record pertains |
-| 10 | `IS_TURNING` | `-` | BOOLEAN | BOOLEAN | - | — | True / False flag to indicate if the vehicle was turning at time of the event for the date, time and the machine to which the record pertains |
-| 11 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 4 | `EVENT_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) Date and time to which record pertains (includes time zone NTZ). |
+| 5 | `ODOMETER` | `-` | NUMERIC | NUMBER | - | - | Odometer at time of the event for the date, time and the machine to which the record pertains. (e.g. 134992.000) |
+| 6 | `LATITUDE` | `-` | COORDINATE | FLOAT | - | - | GPS latitude at time of the event for the date, time and the machine to which the record pertains (E.g. 145.283546) |
+| 7 | `LONGITUDE` | `-` | COORDINATE | FLOAT | - | - | GPS longitude at time of the event for the date, time and the machine to which the record pertains (E.g. -26.976599411) |
+| 8 | `LOCATION` | `-` | TEXT | VARCHAR | - | - | Address or geofence at time of the event for the date, time and the machine to which the record pertains (e.g. Southland Depot) |
+| 9 | `SPEED` | `-` | NUMERIC | NUMBER | - | - | Current speed at time of the event for the date, time and the machine to which the record pertains |
+| 10 | `IS_TURNING` | `-` | BOOLEAN | BOOLEAN | - | - | True / False flag to indicate if the vehicle was turning at time of the event for the date, time and the machine to which the record pertains |
+| 11 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-logbook-violation"></a>
 ### FACT_LOGBOOK_VIOLATION / LogbookViolations
@@ -314,7 +320,7 @@ Instances where drivers have breached work time rules under NZTA commercial safe
 | 9 | `RULE_NAME` | `ruleName` | TEXT | VARCHAR | String | yes | Name of the rule that was violated (E.g. 13h Max Work) |
 | 10 | `DURATION_SECONDS` | `durationSeconds` | TIME (SECONDS) | NUMBER | Integer | yes | Duration of the violation in seconds for the day and the driver to which the record pertains (e.g. 16200) |
 | 11 | `DURATION` | `duration` | TEXT | VARCHAR | String | yes | Total duration of the violation in time format for the Rule Name, day and the driver to which the record pertains (e.g. 04:30:00) |
-| 12 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 12 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-eld-violation"></a>
 ### FACT_ELD_VIOLATION / EldViolations
@@ -332,7 +338,7 @@ Instances where drivers have breached Hours of Service under FMCSA regulation.
 | 7 | `RULESET_TYPE_ID` | `rulesetTypeId` | TEXT | VARCHAR | String | yes | HOS Rule Type associated with this violation (E.g. US_70_8_V2) |
 | 8 | `VIOLATION_COUNT` | `violationCount` | NUMERIC | NUMBER | Integer | yes | Count of violations that occurred for specific Violation Type within the record date (typically one event per 24hr period) |
 | 9 | `VIOLATION_TYPE` | `violationType` | TEXT | VARCHAR | String | yes | Type of violation that occurred to which the record pertains. (E.g. ShiftLimitViolation) |
-| 10 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 10 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-overspeed-session"></a>
 ### FACT_OVERSPEED_SESSION / OverspeedSessions
@@ -363,8 +369,8 @@ Detailed instances where machines have exceeded a defined speed limit.
 | 20 | `MAX_SPEED` | `maxSpeed` | NUMERIC | NUMBER | BigDecimal | yes | Top speed recorded for the duration of the over speed session for the date, time, driver and the machine to which the record pertains (e.g. 70.00000) |
 | 21 | `MAX_SPEED_BAND` | `maxSpeedBand` | NUMERIC | NUMBER | BigDecimal | yes | Most restrictive speed band violated during the over speed session for the date, time, driver and the machine to which the record pertains (e.g. 1.00000) [1 - Low, 2 - Medium, 3 - High, 4 - Virtual Speed Camera) |
 | 22 | `MIN_SPEED_LIMIT` | `minSpeedLimit` | NUMERIC | NUMBER | BigDecimal | yes | Most restrictive speed limit violated during the over speed session for the date, time, driver and the machine to which the record pertains. If there were multiple speed limits violated during the over speed session, the lowest speed limit will be displayed. (e.g. 60.00000) |
-| 23 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 24 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 23 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 24 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="fact-harsh-driving-event"></a>
 ### FACT_HARSH_DRIVING_EVENT / HarshDrivingEvents
@@ -386,8 +392,8 @@ Detailed instances where machines have performed a harsh acceleration or deceler
 | 11 | `LATITUDE` | `latitude` | COORDINATE | FLOAT | BigDecimal | yes | GPS latitude of the event to which the record pertains. (e.g. -45.935401) |
 | 12 | `LONGITUDE` | `longitude` | COORDINATE | FLOAT | BigDecimal | yes | GPS longitude of the event to which the record pertains. (e.g. 188.027036) |
 | 13 | `HARSH_DRIVING_TYPE` | `harshDrivingType` | TEXT | VARCHAR | String | yes | Type of harsh driving event that occurred to which the record pertains. (e.g. HarshAcceleration / HarshBraking) |
-| 14 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 15 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 14 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 15 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="fact-fuel-transaction"></a>
 ### FACT_FUEL_TRANSACTION / FuelTransactions
@@ -412,7 +418,7 @@ Detailed machine fuel (or related) purchase records. These are recorded by an ER
 | 14 | `CONSUMER` | `consumer` | TEXT | VARCHAR | String | yes | Asset that consumed the product (Vehicle / asset) to which the record pertains. (e.g. VEHICLE) |
 | 15 | `TAX_PAID` | `taxPaid` | BOOLEAN | BOOLEAN | Boolean | yes | Flag to indicate if tax was paid for the transaction to which the record pertains. |
 | 16 | `SOURCE` | `source` | TEXT | VARCHAR | String | yes | Identifies if the transaction was Retail or Bulk to which the record pertains. Retail refers to commercial filling stations and bulk commonly refers to fuel filled at the customer depot. |
-| 17 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 17 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-machine-service"></a>
 ### FACT_MACHINE_SERVICE / MachineServices
@@ -433,7 +439,7 @@ Records of machine services and when they occurred. <Check if only historical>
 | 10 | `CUSTOM_NAME` | `customName` | TEXT | VARCHAR | String | yes | Name of any custom service as created in Depot to which the record pertains. (e.g. 2 NEW TYRES) |
 | 11 | `SERVICE_HOURS` | `serviceHours` | TIME (HOURS) | NUMBER | Integer | yes | Engine hours of the machine at the time of the service to which the record pertains. (e.g. 22121) |
 | 12 | `SERVICE_EBOX_READING` | `serviceEboxReading` | NUMERIC | NUMBER | Integer | yes | EBOX Odometer reading at the time of the service to which the record pertains. (e.g. 1430052) |
-| 13 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 13 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-driver-inspection"></a>
 ### FACT_DRIVER_INSPECTION / DriverInspections
@@ -455,7 +461,7 @@ Details of machine inspections performed by a driver.
 | 11 | `SAFE_TO_DRIVE` | `safeToDrive` | BOOLEAN | BOOLEAN | Boolean | no | Flag to indicate if the asset is safe to be operated based on inspection result |
 | 12 | `SOURCE` | `source` | TEXT | VARCHAR | String | yes | Device used to perform the inspection to which the record pertains. (e.g. Ebox / Mobile App) |
 | 13 | `DEFECT_IDS` | `defectIds` | LIST | ARRAY | String | yes | ODATA: List of Defect IDs generated during the inspection (JSON). Foreign key to referring DEFECT_ID of DefectLogs entity EDC: List of Defect IDs generated during the inspection (JSON). Foreign key to referring DEFECT_ID of FACT_DEFECT_LOG entity |
-| 14 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 14 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-defect-log"></a>
 ### FACT_DEFECT_LOG / DefectLogs
@@ -476,7 +482,7 @@ All machine defects recorded by a driver during inspection and their subsequent 
 | 10 | `STATUS` | `status` | TEXT | VARCHAR | String | yes | Status of the recorded defect to which the record pertains. (e.g. SERVICE_SCHEDULED, REPORTED, REPAIRING, ...) |
 | 11 | `STATUS_INITIATED_DATETIME` | `statusInitiatedDateTime` | DATETIME | TIMESTAMP_NTZ | Timestamp | yes | UTC Date & Time when status of the defect was updated. |
 | 12 | `IS_SERVICE_REPAIR` | `isServiceRepair` | BOOLEAN | BOOLEAN | Boolean | yes | Flag to indicate if the defect is a service repair |
-| 13 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 13 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-driver-log"></a>
 ### FACT_DRIVER_LOG / DriverLogs
@@ -493,7 +499,7 @@ APAC: Driver login and logouts recorded by an EHUBO. This does not include Logbo
 | 6 | `LOGOUT_DATETIME` | `logoutDateTime` | DATETIME | TIMESTAMP_NTZ | Timestamp | yes | UTC Date & Time of the driver logout event to which the record pertains. |
 | 7 | `LOGIN_ODOMETER` | `loginOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer at login to which the record pertains. (e.g. 122940.64) |
 | 8 | `LOGOUT_ODOMETER` | `logoutOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer at logout to which the record pertains. (e.g. 122969.453) |
-| 9 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 9 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-eld-driver-log"></a>
 ### FACT_ELD_DRIVER_LOG / EldDriverLogs
@@ -510,7 +516,7 @@ Driver login and logouts recorded by an EHUBO. This does not include ELD driver 
 | 6 | `LOGOUT_DATETIME` | `logoutDateTime` | DATETIME | TIMESTAMP_NTZ | Timestamp | yes | UTC Date & Time of the ELD driver logout event to which the record pertains. |
 | 7 | `LOGIN_ODOMETER` | `loginOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer at login to which the record pertains. (e.g. 122940.64) |
 | 8 | `LOGOUT_ODOMETER` | `logoutOdometer` | NUMERIC | FLOAT | BigDecimal | yes | Odometer at logout to which the record pertains. (e.g. 122969.453) |
-| 9 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 9 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
 
 <a id="fact-vehicle-trip"></a>
 ### FACT_VEHICLE_TRIP / VehicleTrips
@@ -531,8 +537,8 @@ Details of machine trips (ignition on to ignition off) recorded by an EHUBO.
 | 10 | `START_LOCATION` | `startLocation` | TEXT | VARCHAR | String | yes | Reverse geocoded address / Location at the start of the trip to which the record pertains. (e.g. BP Wairakei, BP Wairakei Truck Stop) |
 | 11 | `END_LOCATION` | `endLocation` | TEXT | VARCHAR | String | yes | Reverse geocoded address / Location at the end of the trip to which the record pertains. (e.g. Countdown Favona) |
 | 12 | `LINESTRING` | `linestring` | LIST | VARCHAR | String | yes | Linestring coordinates of all positions logged within trip. Ordered by Date & Time to which the record pertains. (e.g. LINESTRING((145.283546922665 -26.976599411583,186.98344234235......))) |
-| 13 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 14 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization |
+| 13 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 14 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |
 
 <a id="fact-digital-input-event"></a>
 ### FACT_DIGITAL_INPUT_EVENT / DigitalInputEvents
@@ -558,5 +564,5 @@ Details of digital input activations and associated deactivations recorded by an
 | 15 | `END_LONGITUDE` | `endLongitude` | COORDINATE | FLOAT | BigDecimal | yes | Longitude at the end of the input activation to which the record pertains. (e.g. 184.894064) |
 | 16 | `DISTANCE` | `distance` | NUMERIC | NUMBER | Integer | yes | Distance accumulated while the input was active to which the record pertains. (e.g. 18) |
 | 17 | `TIME_SECONDS` | `timeSeconds` | TIME (SECONDS) | NUMBER | Integer | yes | Duration of the input activation in seconds to which the record pertains. (e.g. 2366) |
-| 18 | `LOAD_DATETIME` | `—` | DATETIME | TIMESTAMP_NTZ | — | — | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
-| 19 | `SHARED_MACHINE` | `—` | BOOLEAN | BOOLEAN | — | no | Flag defining if the machine is shared by another organization Change Requests Schema View / Entity Field Change Request Complete Odata DIM_MACHINE VEHICLE_WEIGHT_TYPE Add Odata + EDC DefectHistorys - Change name to FACT_DEFECT_LOG / DefectLog Odata + EDC FACT_MACHINE_SERVICE SERVICE_DATETIME Change to SERVICE_LOCAL_DATE EDC FACT_DAILY_MACHINE_REPORT FACT_OVERSPEED_SESSION FACT_HARSH_DRIVING_EVENT FACT_MACHINE_EVENT FACT_MACHINE_MOVEMENT FACT_MACHINE_SERVICE FACT_DRIVER_LOG FACT_GEOFENCE_VISIT %SPEED% %DISTANCE% %ODOMETER% Convert to miles Odata DIM_DEFECT Add Odata + EDC FACT_GEOFENCE_VISIT Change source to v2 real time geofence visit Odata + EDC FACT_ELD_VIOLATION VEHICLE_ID MACHINE_ID Odata DIM_MACHINE PURCHASE_DATE PURCHASE_PRICE ASSET_CODE COST_CENTER Add Odata + EDC FACT_LOGBOOK_VIOLATION CREATED_DATETIME LAST_MODIFIED_DATETIME Remove Odata + EDC FACT_LOGBOOK_VIOLATION MACHINE_ID Add Odata FACT_FUEL_TRANSACTION CUSTOMER_ACCOUNT_NUMBER Add EDC FACT_DRIVER_INSPECTION MACHINE_REGISTRATION_PLATE Remove Odata + EDC FACT_DRIVER_INSPECTION DEFECTS ? DEFECT_IDS Add/Change Odata + EDC FACT_DEFECT_LOG IS_SERVICE_REPAIR Add Odata + EDC DIM_DEFECT Remove Odata + EDC FACT_VEHICLE_TRIP Add EDC LOGBOOK_EVENT login/logouts Add EDC ELD_EVENT login/logouts Add Odata + EDC FACT_HARSH_DRIVING_EVENT MAX_ACCELERATION Change + convert Odata + EDC Machines IS_RUC_VEHICLE Remove fields not applicable to region Notes * "FLEET" or "GROUP" ? * organisation_machine_id numeric needs to be changed to uuid * show non-active entities ? * meaning of common_identifier ? * allowed formats of address fields ? * organisation contact details required? (phone, email, address, fax) * usage of "third_parties" ? * remove logbook_registration_number and industry_code ? * us_dot_number only in NA * hos_cycle only NA * transaction numeric id to gid * date - fields |
+| 18 | `LOAD_DATETIME` | `-` | DATETIME | TIMESTAMP_NTZ | - | - | (UTC) timestamp the record was loaded. To be used as a reference for incremental extraction |
+| 19 | `SHARED_MACHINE` | `-` | BOOLEAN | BOOLEAN | - | no | Flag defining if the machine is shared by another organization |

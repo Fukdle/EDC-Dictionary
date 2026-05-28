@@ -8,7 +8,7 @@ OData API (Marketplace app).
 
 | File | What it is |
 |---|---|
-| [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) | **Browse this** — a clean, indexed Markdown rendering of every table, with one Markdown table per entity (glossary, 24 dimensions/facts, ~280 fields). |
+| [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) | **Browse this** — a clean, indexed Markdown rendering of every table, with one Markdown table per entity (glossary, 25 dimensions/facts, ~315 fields). |
 | [`EROAD Analyst Data Dictionary.txt`](EROAD%20Analyst%20Data%20Dictionary.txt) | Raw text export from the source Word document. Treated as the source of truth — keep in sync when the upstream dictionary changes. |
 | [`EROAD Analyst Data Dictionary.docx`](EROAD%20Analyst%20Data%20Dictionary.docx) | Original Word document (formatted, with author comments). |
 | [`scripts/parse_dictionary.py`](scripts/parse_dictionary.py) | Regenerates `DATA_DICTIONARY.md` from the `.txt` export. |
