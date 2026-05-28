@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Microsoft Office lock / temp files
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.xls
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python (for the helper script in scripts/)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
